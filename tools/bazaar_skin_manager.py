@@ -1163,13 +1163,18 @@ def reconcile_catalog_reset_bundles(game: GameInstall) -> list[str]:
     record = json.loads(record_path.read_text(encoding="utf-8"))
     catalog_patch = record.get("native_catalog_patch")
     native_records = list(record.get("native_patches") or [])
-    if not catalog_patch or not native_records:
+    if not native_records:
         return []
-    catalog = Path(catalog_patch["target"])
+    # A zero-CRC deployment records no catalog patch; a later catalog that
+    # requests real CRCs still needs the per-bundle recovery below.
+    catalog = (
+        Path(catalog_patch["target"])
+        if catalog_patch
+        else addressables_catalog_path(game)
+    )
     if not catalog.is_file():
         return []
-    catalog_hash = sha256_file(catalog)
-    if catalog_hash in {
+    if catalog_patch and sha256_file(catalog) in {
         catalog_patch.get("original_sha256"),
         catalog_patch.get("patched_sha256"),
     }:

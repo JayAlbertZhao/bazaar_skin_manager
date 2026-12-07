@@ -42,7 +42,9 @@ usable, while retaining backups and warnings for later review.
   CRC `0`, so Addressables skips CRC validation. The CRC field sits 8 bytes after
   the entry's length-prefixed 32-character bundle hash in both the old and new
   layouts. Deployment leaves zero-CRC entries untouched and writes no catalog
-  patch when no entry needs one.
+  patch when no entry needs one. Known exception: `heroobjects_assets_all` and
+  `album_tinyworld_assets_all` carry an extra 8-byte field, so their CRC sits
+  at +16; no adapter targets them, and detection fails closed for them.
 - Provenance: Steam rewrote 12 adapter bundles (mtime 2026-11-05); these became
   new originals. Seven bundles still held the 2026-09-09 Manager patch because
   their depot content did not change; their recorded backups remain the

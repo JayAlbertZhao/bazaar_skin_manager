@@ -520,6 +520,19 @@ class ManagerTests(unittest.TestCase):
                 [value["bundle"] for value in prepared["entries"]],
                 ["checked.bundle"],
             )
+            with mock.patch.object(manager, "manager_root", return_value=root):
+                with self.assertRaisesRegex(RuntimeError, "Expected one CRC"):
+                    manager.prepare_native_catalog_patch(
+                        [
+                            dict(
+                                item,
+                                original_crc32="33333333",
+                                target=str(root / "checked.bundle"),
+                            )
+                        ],
+                        install,
+                        root,
+                    )
 
     def test_parse_libraryfolders(self) -> None:
         text = r'''
