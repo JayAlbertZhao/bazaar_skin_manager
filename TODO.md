@@ -1,5 +1,12 @@
 # TODO
 
+## v1.5.8
+
+- [x] 适配 Steam build `26592248`：12 个 Steam 新写入 Bundle 的原版哈希、24 个 Bundle
+  离线保存回读与 Spine 结构验证。
+- [x] 支持 Addressables 目录 CRC 为 0 的条目，恢复原生图片槽位部署。
+- [ ] 用户通过 Manager 重新部署后，经 Steam 启动完成局内全槽位验收。
+
 ## v1.5.7
 
 - [x] 从 BepInEx 与 Player 日志定位最新版原生换装菜单无法打开的异常调用链。

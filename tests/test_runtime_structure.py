@@ -235,8 +235,8 @@ class RuntimeStructureTests(unittest.TestCase):
             ROOT / "src" / "BazaarSkinManager.Runtime" / "AssemblyInfo.cs"
         ).read_text(encoding="utf-8")
 
-        self.assertIn('PluginVersion = "1.5.7"', plugin)
-        self.assertIn('AssemblyVersion("1.5.7.0")', assembly)
+        self.assertIn('PluginVersion = "1.5.8"', plugin)
+        self.assertIn('AssemblyVersion("1.5.8.0")', assembly)
 
     def test_removed_bpp_getter_cannot_break_native_wardrobe(self) -> None:
         runtime_source = ROOT / "src" / "BazaarSkinManager.Runtime"

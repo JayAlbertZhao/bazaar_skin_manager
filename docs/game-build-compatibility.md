@@ -27,6 +27,40 @@ Manager patch can be retired without first publishing the new hashes. This
 accepts partial cosmetic degradation in order to keep the game and utility
 usable, while retaining backups and warnings for later review.
 
+## Build 26592248 (2026-11-12)
+
+### Update evidence
+
+- Client `1.0.13175-prod-windows-x64-2b11c7ea`, Unity `6000.3.27f1` (was
+  `6000.3.11f1`). `TheBazaar.exe`, `TheBazaarRuntime.dll` and `catalog.hash` all
+  changed: SHA-256 `e27dc1207ea3c77dc753eb7c1370aa7a3b0be7949767a3bae792e294c40575ea`,
+  `20511963c4b866ba257a02795b3e9723f0ea4dcd5894748d2fe88c6f1693314d` and
+  `741f0ca43232958e0474405df4ba6d6bb516e4999a173016823f0d0000b9eea3`.
+- Bundles still carry no Unity version string; the `6000.3.11f1` UnityPy fallback
+  reads and saves them correctly, so adapter `unity_version` is unchanged.
+- **Catalog CRCs are zero.** Every adapter bundle entry in `catalog.bin` now has
+  CRC `0`, so Addressables skips CRC validation. The CRC field sits 8 bytes after
+  the entry's length-prefixed 32-character bundle hash in both the old and new
+  layouts. Deployment leaves zero-CRC entries untouched and writes no catalog
+  patch when no entry needs one.
+- Provenance: Steam rewrote 12 adapter bundles (mtime 2026-11-05); these became
+  new originals. Seven bundles still held the 2026-09-09 Manager patch because
+  their depot content did not change; their recorded backups remain the
+  originals. Hashes equal to recorded `patched_sha256` values had been added to
+  the whitelist in 1.5.5 and were removed.
+- All 24 adapter bundles (including the Karnok creature bundle) passed exact
+  Texture2D name/size checks and a patch/save/reload with BC7 bounds in a temp
+  directory. All eight `Skin_*_01a` Spine skeleton, atlas, texture and
+  SkeletonData objects are present. The hero FMOD bank is unchanged.
+
+### Runtime evidence
+
+Runtime 1.5.6 ran on this client on 2026-11-16 in best-effort mode: six packs
+loaded, the 1024x1024 portrait self-test passed, local portrait/standing/voice
+routes applied and opponent portraits were retained. No Skin Manager warning
+other than the expected build-change notice. BazaarPlusPlus 5.2.1 still
+references the removed `CosmeticItem.get_EquipableItem`.
+
 ## Build 25135007 (2026-09-08)
 
 ### Update evidence

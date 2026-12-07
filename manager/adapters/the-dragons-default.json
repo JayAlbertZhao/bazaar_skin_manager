@@ -1,11 +1,12 @@
 {
   "schema_version": 1,
   "id": "the-dragons-default",
-  "adapter_version": 2,
+  "adapter_version": 3,
   "supported_builds": [
     "24570932",
     "24720155",
-    "25135007"
+    "25135007",
+    "26592248"
   ],
   "target": {
     "game": "the-bazaar",
@@ -48,7 +49,8 @@
         ],
         "supported_original_sha256": [
           "a09837c424b3412706f888f4f70efceeab9bbfdd8ef70f6cc9a7753a6f541748",
-          "8ce7a84cfea51556e3aac209a7b3c7a9a168d4559473775e7781b4a73e551ab8"
+          "8ce7a84cfea51556e3aac209a7b3c7a9a168d4559473775e7781b4a73e551ab8",
+          "d255ba4a75abb61de4b7e465e98d397384026ab608125039353521e3b831333d"
         ]
       },
       "match_names": [
@@ -68,7 +70,8 @@
         ],
         "supported_original_sha256": [
           "a09837c424b3412706f888f4f70efceeab9bbfdd8ef70f6cc9a7753a6f541748",
-          "8ce7a84cfea51556e3aac209a7b3c7a9a168d4559473775e7781b4a73e551ab8"
+          "8ce7a84cfea51556e3aac209a7b3c7a9a168d4559473775e7781b4a73e551ab8",
+          "d255ba4a75abb61de4b7e465e98d397384026ab608125039353521e3b831333d"
         ]
       },
       "match_names": [
@@ -88,7 +91,8 @@
         ],
         "supported_original_sha256": [
           "a09837c424b3412706f888f4f70efceeab9bbfdd8ef70f6cc9a7753a6f541748",
-          "8ce7a84cfea51556e3aac209a7b3c7a9a168d4559473775e7781b4a73e551ab8"
+          "8ce7a84cfea51556e3aac209a7b3c7a9a168d4559473775e7781b4a73e551ab8",
+          "d255ba4a75abb61de4b7e465e98d397384026ab608125039353521e3b831333d"
         ]
       },
       "match_names": [
@@ -108,7 +112,8 @@
         ],
         "supported_original_sha256": [
           "a09837c424b3412706f888f4f70efceeab9bbfdd8ef70f6cc9a7753a6f541748",
-          "8ce7a84cfea51556e3aac209a7b3c7a9a168d4559473775e7781b4a73e551ab8"
+          "8ce7a84cfea51556e3aac209a7b3c7a9a168d4559473775e7781b4a73e551ab8",
+          "d255ba4a75abb61de4b7e465e98d397384026ab608125039353521e3b831333d"
         ]
       },
       "match_names": [
@@ -137,7 +142,8 @@
         ],
         "supported_original_sha256": [
           "a09837c424b3412706f888f4f70efceeab9bbfdd8ef70f6cc9a7753a6f541748",
-          "8ce7a84cfea51556e3aac209a7b3c7a9a168d4559473775e7781b4a73e551ab8"
+          "8ce7a84cfea51556e3aac209a7b3c7a9a168d4559473775e7781b4a73e551ab8",
+          "d255ba4a75abb61de4b7e465e98d397384026ab608125039353521e3b831333d"
         ]
       },
       "match_names": [
@@ -157,7 +163,7 @@
         ],
         "supported_original_sha256": [
           "5a569924996c4f893aa9c5d867e1affe9b8a9e73cc6bdbd8bd817ddf1f05f52f",
-          "1ef1ef10a23091d7997a048859dd23e268683e7b062ff9d9b65cb8e626fa32c9"
+          "02890cd9ec1970ce3872f956db0cb9a38d0b3efa9e4dffd29d132794c4d3569b"
         ]
       },
       "direct_only": true,
@@ -177,7 +183,8 @@
           256
         ],
         "supported_original_sha256": [
-          "0f7e227a68c9f800a7afa384258df808683f9e9b5d33cee0187fe1a04c22e1d3"
+          "0f7e227a68c9f800a7afa384258df808683f9e9b5d33cee0187fe1a04c22e1d3",
+          "58b82d37aa471548ab8d4d287c6520b6a44ca8ed979aa077bf459feb3e47a99e"
         ],
         "target_candidates": [
           "TheBazaar_Data/StreamingAssets/aa/StandaloneWindows64/defaultlocalgroup_assets_icon_flatrough_dra_tui.bundle",

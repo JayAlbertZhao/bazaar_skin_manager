@@ -1,12 +1,13 @@
 {
   "schema_version": 1,
   "id": "vanessa-default",
-  "adapter_version": 3,
+  "adapter_version": 4,
   "supported_builds": [
     "24001960",
     "24570932",
     "24720155",
-    "25135007"
+    "25135007",
+    "26592248"
   ],
   "target": {
     "game": "the-bazaar",
@@ -50,7 +51,8 @@
         "supported_original_sha256": [
           "a69ee330823eaa62d24b2a9eee16f43e9f9b50347954c7c76a11ac8f642b7bc6",
           "ad389051824dd9cc642c4b6e7cc11d74095eb74c6f218c81659797844b48dd1c",
-          "46e296175c597cc179744715331b810744864db0cc7b8ab313f0d75404ef85ba"
+          "46e296175c597cc179744715331b810744864db0cc7b8ab313f0d75404ef85ba",
+          "309dfac77cb816d3de3efb326447bcabdaac8202dc0221941caf810d572b1352"
         ]
       },
       "match_names": [
@@ -71,7 +73,8 @@
         "supported_original_sha256": [
           "a69ee330823eaa62d24b2a9eee16f43e9f9b50347954c7c76a11ac8f642b7bc6",
           "ad389051824dd9cc642c4b6e7cc11d74095eb74c6f218c81659797844b48dd1c",
-          "46e296175c597cc179744715331b810744864db0cc7b8ab313f0d75404ef85ba"
+          "46e296175c597cc179744715331b810744864db0cc7b8ab313f0d75404ef85ba",
+          "309dfac77cb816d3de3efb326447bcabdaac8202dc0221941caf810d572b1352"
         ]
       },
       "match_names": [
@@ -92,7 +95,8 @@
         "supported_original_sha256": [
           "a69ee330823eaa62d24b2a9eee16f43e9f9b50347954c7c76a11ac8f642b7bc6",
           "ad389051824dd9cc642c4b6e7cc11d74095eb74c6f218c81659797844b48dd1c",
-          "46e296175c597cc179744715331b810744864db0cc7b8ab313f0d75404ef85ba"
+          "46e296175c597cc179744715331b810744864db0cc7b8ab313f0d75404ef85ba",
+          "309dfac77cb816d3de3efb326447bcabdaac8202dc0221941caf810d572b1352"
         ]
       },
       "match_names": [
@@ -113,7 +117,8 @@
         "supported_original_sha256": [
           "a69ee330823eaa62d24b2a9eee16f43e9f9b50347954c7c76a11ac8f642b7bc6",
           "ad389051824dd9cc642c4b6e7cc11d74095eb74c6f218c81659797844b48dd1c",
-          "46e296175c597cc179744715331b810744864db0cc7b8ab313f0d75404ef85ba"
+          "46e296175c597cc179744715331b810744864db0cc7b8ab313f0d75404ef85ba",
+          "309dfac77cb816d3de3efb326447bcabdaac8202dc0221941caf810d572b1352"
         ]
       },
       "match_names": [
@@ -143,7 +148,8 @@
         "supported_original_sha256": [
           "a69ee330823eaa62d24b2a9eee16f43e9f9b50347954c7c76a11ac8f642b7bc6",
           "ad389051824dd9cc642c4b6e7cc11d74095eb74c6f218c81659797844b48dd1c",
-          "46e296175c597cc179744715331b810744864db0cc7b8ab313f0d75404ef85ba"
+          "46e296175c597cc179744715331b810744864db0cc7b8ab313f0d75404ef85ba",
+          "309dfac77cb816d3de3efb326447bcabdaac8202dc0221941caf810d572b1352"
         ]
       },
       "match_names": [
@@ -162,8 +168,7 @@
           512
         ],
         "supported_original_sha256": [
-          "a6ee1d1583cea4bda4ee337c1840b33a8fe8dd6717b4a97c0fdaa9e405fbbf87",
-          "1b46189e0d486dad87d3e0c196d7e72c7c93a93245cb4edef757df3393b40e2b"
+          "a6ee1d1583cea4bda4ee337c1840b33a8fe8dd6717b4a97c0fdaa9e405fbbf87"
         ]
       },
       "direct_only": true,

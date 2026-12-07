@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
   "id": "mak-default",
-  "adapter_version": 4,
+  "adapter_version": 5,
   "default_authoring": true,
   "supported_builds": [
     "24001960",
     "24570932",
     "24720155",
-    "25135007"
+    "25135007",
+    "26592248"
   ],
   "target": {
     "game": "the-bazaar",
@@ -44,7 +45,8 @@
         "supported_original_sha256": [
           "29c0bb812b91c453aee56620f09a64cf49c57458210975f230becb8e95f3cd55",
           "6038715302da406eb79d038074ba7731890cb03d91bbb29113fe4c52a4ca32a7",
-          "b1ea449e7efbe338303778ff347399536e4bd3ae5fb48c29caa89d12a32f9989"
+          "b1ea449e7efbe338303778ff347399536e4bd3ae5fb48c29caa89d12a32f9989",
+          "f2d4865e4f8247d53046526ee80908f2de2f1e32a76a10a0e9627c7f74d99c62"
         ]
       },
       "match_names": [
@@ -65,7 +67,8 @@
         "supported_original_sha256": [
           "29c0bb812b91c453aee56620f09a64cf49c57458210975f230becb8e95f3cd55",
           "6038715302da406eb79d038074ba7731890cb03d91bbb29113fe4c52a4ca32a7",
-          "b1ea449e7efbe338303778ff347399536e4bd3ae5fb48c29caa89d12a32f9989"
+          "b1ea449e7efbe338303778ff347399536e4bd3ae5fb48c29caa89d12a32f9989",
+          "f2d4865e4f8247d53046526ee80908f2de2f1e32a76a10a0e9627c7f74d99c62"
         ]
       },
       "match_names": [
@@ -95,7 +98,8 @@
         "supported_original_sha256": [
           "29c0bb812b91c453aee56620f09a64cf49c57458210975f230becb8e95f3cd55",
           "6038715302da406eb79d038074ba7731890cb03d91bbb29113fe4c52a4ca32a7",
-          "b1ea449e7efbe338303778ff347399536e4bd3ae5fb48c29caa89d12a32f9989"
+          "b1ea449e7efbe338303778ff347399536e4bd3ae5fb48c29caa89d12a32f9989",
+          "f2d4865e4f8247d53046526ee80908f2de2f1e32a76a10a0e9627c7f74d99c62"
         ]
       },
       "match_names": [
@@ -116,7 +120,8 @@
         "supported_original_sha256": [
           "29c0bb812b91c453aee56620f09a64cf49c57458210975f230becb8e95f3cd55",
           "6038715302da406eb79d038074ba7731890cb03d91bbb29113fe4c52a4ca32a7",
-          "b1ea449e7efbe338303778ff347399536e4bd3ae5fb48c29caa89d12a32f9989"
+          "b1ea449e7efbe338303778ff347399536e4bd3ae5fb48c29caa89d12a32f9989",
+          "f2d4865e4f8247d53046526ee80908f2de2f1e32a76a10a0e9627c7f74d99c62"
         ]
       },
       "match_names": [
@@ -137,7 +142,8 @@
         "supported_original_sha256": [
           "29c0bb812b91c453aee56620f09a64cf49c57458210975f230becb8e95f3cd55",
           "6038715302da406eb79d038074ba7731890cb03d91bbb29113fe4c52a4ca32a7",
-          "b1ea449e7efbe338303778ff347399536e4bd3ae5fb48c29caa89d12a32f9989"
+          "b1ea449e7efbe338303778ff347399536e4bd3ae5fb48c29caa89d12a32f9989",
+          "f2d4865e4f8247d53046526ee80908f2de2f1e32a76a10a0e9627c7f74d99c62"
         ]
       },
       "match_names": [
@@ -174,8 +180,7 @@
           512
         ],
         "supported_original_sha256": [
-          "d9fd4171ac4ff05c8587af620b3c52cf9b6cdd1d8043541031bd225793355b52",
-          "62b9812fdaff9cc0dc00dce956e1f1968411ef647c4695001e00e6746b81007d"
+          "d9fd4171ac4ff05c8587af620b3c52cf9b6cdd1d8043541031bd225793355b52"
         ]
       },
       "direct_only": true,
@@ -231,12 +236,13 @@
     "enabled": true,
     "target": {
       "game": "The Bazaar",
-      "steam_build": "25135007",
+      "steam_build": "26592248",
       "supported_builds": [
         "24001960",
         "24570932",
         "24720155",
-        "25135007"
+        "25135007",
+        "26592248"
       ],
       "hero": "Mak"
     },

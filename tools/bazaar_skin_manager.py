@@ -22,7 +22,7 @@ from typing import Iterable
 
 
 APP_ID = "1617400"
-MANAGER_VERSION = "1.5.7"
+MANAGER_VERSION = "1.5.8"
 PROJECT_ROOT = Path(
     getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1])
 )
@@ -1434,6 +1434,24 @@ def prepare_native_patches(
     return prepare_native_patches_many([pack], game, staging)
 
 
+CATALOG_BUNDLE_HASH = re.compile(rb"\x20\x00\x00\x00[0-9a-f]{32}")
+
+
+def catalog_crc_disabled(catalog_bytes: bytes, entry_start: int) -> bool:
+    """Return whether the catalog entry after ``entry_start`` has CRC 0.
+
+    The CRC field sits 8 bytes after the entry's length-prefixed 32-character
+    bundle hash (observed on builds 24720155 through 26592248).
+    """
+    match = CATALOG_BUNDLE_HASH.search(
+        catalog_bytes, entry_start, min(len(catalog_bytes), entry_start + 128)
+    )
+    if match is None:
+        return False
+    offset = match.end() + 8
+    return catalog_bytes[offset : offset + 4] == b"\x00\x00\x00\x00"
+
+
 def prepare_native_catalog_patch(
     prepared_patches: list[dict],
     game: GameInstall,
@@ -1473,6 +1491,10 @@ def prepare_native_catalog_patch(
                 break
             crc_positions.append(position)
             cursor = position + 1
+        if not crc_positions and catalog_crc_disabled(original, search_start):
+            # Unity skips CRC validation for a zero CRC, so the patched
+            # bundle loads without touching the catalog.
+            continue
         if len(crc_positions) != 1:
             raise RuntimeError(
                 f"Expected one CRC field near catalog entry {bundle_name}; "
@@ -1492,6 +1514,8 @@ def prepare_native_catalog_patch(
             }
         )
 
+    if not entries:
+        return None
     staged = staging / "catalog.bin"
     staged.write_bytes(patched)
     original_sha256 = hashlib.sha256(original).hexdigest()

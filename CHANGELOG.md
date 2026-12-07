@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.5.8
+
+- 适配 The Bazaar Steam build `26592248`（客户端 `1.0.13175`，Unity `6000.3.27`）：
+  八个默认英雄适配器补入 Steam 新写入的 12 个 Bundle 原版 SHA-256，24 个 Bundle 的
+  Texture2D 名称、尺寸与保存回读、Spine 骨骼结构均已离线验证；英雄 FMOD bank 未变。
+- 修复新版游戏下原生图片槽位全部无法部署：新版 Addressables 目录对这些 Bundle 的
+  CRC 字段为 0（不校验），部署不再因“找不到 CRC 字段”而跳过全部原生槽位，且此时
+  不改写 `catalog.bin`。
+- 移除 v1.5.5 误记为“原版”的 Manager 补丁产物哈希（英雄选择图标等），避免把已打补丁的
+  文件当作原版备份。
+- 包含未单独发布的 1.5.7 修复（见下）。
+
 ## 1.5.7
 
 - 兼容游戏将 `CosmeticItem.EquipableItem` 属性改为私有字段后的原生换装界面：

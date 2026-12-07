@@ -1,8 +1,8 @@
 ﻿{
     "schema_version":  1,
     "component":  "runtime-adapter",
-    "version":  "1.5.7",
+    "version":  "1.5.8",
     "executable":  "BazaarSkinManager.Runtime.dll",
-    "sha256":  "c3863107613f69f8b70c12dc03a0670191ce5e0deb4813aa890798bfb5c7ddcb",
+    "sha256":  "cdf9c8e62970a25cbdfa610cd1ec2297d8fea1462b15faa36dd7b61b37d84456",
     "bytes":  146432
 }

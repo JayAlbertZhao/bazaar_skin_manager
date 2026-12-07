@@ -477,6 +477,50 @@ class ManagerTests(unittest.TestCase):
         runtime.write_bytes(b"runtime")
         return pack, game, runtime
 
+    def test_zero_crc_catalog_entries_are_left_unpatched(self) -> None:
+        def entry(name: str, crc: bytes) -> bytes:
+            return (
+                name.encode("utf-8")
+                + b"\x20\x00\x00\x00"
+                + b"0123456789abcdef0123456789abcdef"
+                + b"\x01\x14\x03\x00\xe3\xc4\x05\x00"
+                + crc
+                + b"\xaa\x9b\xc0\x00"
+                + b"\xff" * 128
+            )
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            game = write_game(root)
+            catalog = game / "TheBazaar_Data" / "StreamingAssets" / "aa" / "catalog.bin"
+            catalog.parent.mkdir(parents=True, exist_ok=True)
+            catalog.write_bytes(
+                entry("zero.bundle", b"\x00" * 4)
+                + entry("checked.bundle", bytes.fromhex("11111111"))
+            )
+            install = manager.GameInstall(game, None, "1", True)
+            item = {"original_crc32": "11111111", "patched_crc32": "22222222"}
+            with mock.patch.object(manager, "manager_root", return_value=root):
+                self.assertIsNone(
+                    manager.prepare_native_catalog_patch(
+                        [dict(item, target=str(root / "zero.bundle"))],
+                        install,
+                        root,
+                    )
+                )
+                prepared = manager.prepare_native_catalog_patch(
+                    [
+                        dict(item, target=str(root / "zero.bundle")),
+                        dict(item, target=str(root / "checked.bundle")),
+                    ],
+                    install,
+                    root,
+                )
+            self.assertEqual(
+                [value["bundle"] for value in prepared["entries"]],
+                ["checked.bundle"],
+            )
+
     def test_parse_libraryfolders(self) -> None:
         text = r'''
         "libraryfolders"

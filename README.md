@@ -73,7 +73,7 @@ files goes through its verified, reversible deployment transaction.
 
 The current adapters have verified deployment support for the default skins
 of Mak, Vanessa, Pygmalien, Dooley, Jules, Stelle, Karnok, and The Dragons
-(Rin & Jin). All eight adapters support Steam build `25135007`; the original
+(Rin & Jin). All eight adapters support Steam build `26592248`; the original
 seven retain builds `24001960` and `24570932`, while The Dragons first appears
 on build `24570932`.
 Additional skins remain visible in the catalog but are disabled until their
@@ -203,13 +203,13 @@ Build the runtime and manager:
 
 ```powershell
 .\build.ps1 -Configuration Release
-.\build.ps1 -Version 1.5.7
-.\build-manager.ps1 -Version 1.5.7
-.\build-asset-generator.ps1 -Version 1.5.7
-.\build-spine-manager.ps1 -Version 1.5.7
-.\build-installer.ps1 -Version 1.5.7
-.\package-manager-portable.ps1 -Version 1.5.7
-.\package-asset-generator-portable.ps1 -Version 1.5.7
+.\build.ps1 -Version 1.5.8
+.\build-manager.ps1 -Version 1.5.8
+.\build-asset-generator.ps1 -Version 1.5.8
+.\build-spine-manager.ps1 -Version 1.5.8
+.\build-installer.ps1 -Version 1.5.8
+.\package-manager-portable.ps1 -Version 1.5.8
+.\package-asset-generator-portable.ps1 -Version 1.5.8
 ```
 
 Useful source commands:

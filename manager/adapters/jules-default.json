@@ -1,12 +1,13 @@
 {
   "schema_version": 1,
   "id": "jules-default",
-  "adapter_version": 3,
+  "adapter_version": 4,
   "supported_builds": [
     "24001960",
     "24570932",
     "24720155",
-    "25135007"
+    "25135007",
+    "26592248"
   ],
   "target": {
     "game": "the-bazaar",
@@ -50,7 +51,7 @@
         "supported_original_sha256": [
           "dbf4feb01ccb4b4c4a8240bd829e9b590a036687d3f0da3997bf6f2b71263683",
           "56ed20907a3ab9257815b6006737afa92fdec8ffb0fdbcf7cf18ffc8b796cd1a",
-          "2c626800a1b82a129cbae62e3cf6592a4590d368043d5f5484fda8328dca6ec5"
+          "594aa03b51dc2fa74bfee90cbf1efcfbedf5596be3859dac8246117a1b0fad1c"
         ]
       },
       "match_names": [
@@ -71,7 +72,7 @@
         "supported_original_sha256": [
           "dbf4feb01ccb4b4c4a8240bd829e9b590a036687d3f0da3997bf6f2b71263683",
           "56ed20907a3ab9257815b6006737afa92fdec8ffb0fdbcf7cf18ffc8b796cd1a",
-          "2c626800a1b82a129cbae62e3cf6592a4590d368043d5f5484fda8328dca6ec5"
+          "594aa03b51dc2fa74bfee90cbf1efcfbedf5596be3859dac8246117a1b0fad1c"
         ]
       },
       "match_names": [
@@ -92,7 +93,7 @@
         "supported_original_sha256": [
           "dbf4feb01ccb4b4c4a8240bd829e9b590a036687d3f0da3997bf6f2b71263683",
           "56ed20907a3ab9257815b6006737afa92fdec8ffb0fdbcf7cf18ffc8b796cd1a",
-          "2c626800a1b82a129cbae62e3cf6592a4590d368043d5f5484fda8328dca6ec5"
+          "594aa03b51dc2fa74bfee90cbf1efcfbedf5596be3859dac8246117a1b0fad1c"
         ]
       },
       "match_names": [
@@ -113,7 +114,7 @@
         "supported_original_sha256": [
           "dbf4feb01ccb4b4c4a8240bd829e9b590a036687d3f0da3997bf6f2b71263683",
           "56ed20907a3ab9257815b6006737afa92fdec8ffb0fdbcf7cf18ffc8b796cd1a",
-          "2c626800a1b82a129cbae62e3cf6592a4590d368043d5f5484fda8328dca6ec5"
+          "594aa03b51dc2fa74bfee90cbf1efcfbedf5596be3859dac8246117a1b0fad1c"
         ]
       },
       "match_names": [
@@ -143,7 +144,7 @@
         "supported_original_sha256": [
           "dbf4feb01ccb4b4c4a8240bd829e9b590a036687d3f0da3997bf6f2b71263683",
           "56ed20907a3ab9257815b6006737afa92fdec8ffb0fdbcf7cf18ffc8b796cd1a",
-          "2c626800a1b82a129cbae62e3cf6592a4590d368043d5f5484fda8328dca6ec5"
+          "594aa03b51dc2fa74bfee90cbf1efcfbedf5596be3859dac8246117a1b0fad1c"
         ]
       },
       "match_names": [
@@ -162,8 +163,7 @@
           512
         ],
         "supported_original_sha256": [
-          "5e5ead5c54eae1296fd748f50baba1c133e5c9e2f05a036e7a82459c43397851",
-          "112cf2321fc7726b32da15f30bdab5d0838df620747deed9c51afa1abf8e830b"
+          "5e5ead5c54eae1296fd748f50baba1c133e5c9e2f05a036e7a82459c43397851"
         ]
       },
       "direct_only": true,
