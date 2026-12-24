@@ -591,6 +591,8 @@ def _premultiply(image: Image.Image) -> Image.Image:
 
 def _prepared_json(package: SpinePackage, placement: SpinePlacement) -> tuple[str, dict]:
     payload = json.loads(package.json_path.read_text(encoding="utf-8-sig"))
+    # Spine 4.2's C# reader indexes this key even for hand-authored JSON.
+    payload["skeleton"].setdefault("hash", sha256_file(package.json_path)[:16])
     animations = payload.get("animations") or {}
     if placement.animation not in animations:
         raise ValueError(f"Animation does not exist: {placement.animation}")
@@ -602,6 +604,20 @@ def _prepared_json(package: SpinePackage, placement: SpinePlacement) -> tuple[st
     root["x"] = float(root.get("x", 0.0)) + placement.root_x_offset
     root["y"] = float(root.get("y", 0.0)) + placement.root_y_offset
     return json.dumps(payload, ensure_ascii=False, separators=(",", ":")), payload
+
+
+def automatic_spine_scale(environment, prefix, package, original_height, payload):
+    height = float(payload["skeleton"]["height"])
+    if not 0 < height < float("inf"):
+        raise ValueError("Invalid Spine skeleton height.")
+    if (payload.get("bsm") or {}).get("generator") == "weighted-idle-v1":
+        # Skeleton bounds are already in bone units. Atlas scale describes
+        # packed pixels; applying it again doubles the height on some heroes.
+        item, _ = _named(environment, "MonoBehaviour", prefix + "_SkeletonData")
+        return float(item.read_typetree()["scale"]) * original_height / height
+    # Retain the coordinate convention of manually placed legacy packages.
+    _, atlas = _named(environment, "TextAsset", prefix + ".atlas")
+    return .01 * (original_height / atlas_scale(atlas.m_Script)) / (height / package.atlas_scale)
 
 
 def patch_bundle(
@@ -632,17 +648,12 @@ def patch_bundle(
         _original_atlas_item, original_atlas = _named(
             environment, "TextAsset", target.prefix + ".atlas"
         )
-        original_atlas_scale = atlas_scale(original_atlas.m_Script)
-        replacement_height = float(
-            json.loads(package.json_path.read_text(encoding="utf-8-sig"))["skeleton"]["height"]
-        )
-        automatic_scale = (
-            0.01
-            * (original_height / original_atlas_scale)
-            / (replacement_height / package.atlas_scale)
+        json_text, payload = _prepared_json(package, placement)
+        replacement_height = float(payload["skeleton"]["height"])
+        automatic_scale = automatic_spine_scale(
+            environment, target.prefix, package, original_height, payload
         )
         final_scale = automatic_scale * placement.scale_multiplier
-        json_text, payload = _prepared_json(package, placement)
 
     with _stage(progress, "写入骨骼、Atlas 与纹理"):
         _, skeleton_text = _named(environment, "TextAsset", target.prefix + ".skel")

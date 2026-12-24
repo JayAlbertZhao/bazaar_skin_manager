@@ -179,7 +179,8 @@ class AssetGeneratorUI:
             f"{record.hero} · {record.skin}": record.adapter_id
             for record in self.authoring_adapter_records
         }
-        self._configure_style()
+        if not self.embedded:
+            self._configure_style()
         self._build_ui()
         self.root.bind("<Control-v>", self._global_paste, add="+")
         self.root.bind("<Control-V>", self._global_paste, add="+")

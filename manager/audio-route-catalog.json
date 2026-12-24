@@ -2,8 +2,8 @@
   "schema_version": 1,
   "id": "hero-standard-v1",
   "source": {
-    "steam_build": "26592248",
-    "hero_bank_bundle_sha256": "7d5ce9bcc10dabb8eb8a0db9b51bcde1c2b39c7b9468016ed8fc21555454f5af",
+    "steam_build": "27551845",
+    "hero_bank_bundle_sha256": "4fb47410319f039b0f2cb81ad77a09f90cc6e3703a5f9a67b58bd913b65cadaa",
     "payload_policy": "route_metadata_only_no_game_audio"
   },
   "supported_builds": [
@@ -11,7 +11,8 @@
     "24570932",
     "24720155",
     "25135007",
-    "26592248"
+    "26592248",
+    "27551845"
   ],
   "audio_format": {
     "encoding": "wav_pcm16",

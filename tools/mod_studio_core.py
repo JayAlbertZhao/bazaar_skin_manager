@@ -289,6 +289,11 @@ def _verified_original_bundle(
                 continue
             if recorded_target != live:
                 continue
+            if (patch.get("patched_sha256") and live.is_file()
+                    and sha256_file(live) != patch["patched_sha256"]):
+                # Steam has already replaced this file; a stale backup is not
+                # a reference for the currently installed client.
+                continue
             backup = Path(str(patch.get("backup") or ""))
             original_sha256 = str(patch.get("original_sha256") or "").casefold()
             if (
@@ -981,10 +986,16 @@ class StudioWorkspace:
             "files": [
                 path.relative_to(self.directory).as_posix() for path in accepted
             ],
-            # The current public runtime uses static overlays. Keep authoring
-            # sources in the pack without falsely claiming runtime playback.
+            # Only a successful native transaction can activate playback.
             "runtime_ready": False,
         }
+        if mode == "spine":
+            skeleton = next((p for p in accepted if p.suffix.casefold() == ".json"), None)
+            if skeleton and (_read_json(skeleton).get("bsm") or {}).get("generator") == "weighted-idle-v1":
+                self.state["animation"].update({
+                    "generator": "weighted-idle-v1",
+                    "placement": {"animation": "idle", "root_y_offset": 0},
+                })
         self.save()
         return accepted
 
@@ -1569,15 +1580,15 @@ class StudioWorkspace:
                             _write_json(workspace.audio_manifest_path(), remapped)
                         else:
                             workspace.state["audio_manifest"] = None
-                    # Animation sources are also authored against a specific
-                    # profession skeleton.  Cross-profession reuse is static
-                    # visual-only until the Spine component materializes a
-                    # verified target-specific request.
-                    workspace.state["animation"] = {
-                        "mode": "none",
-                        "files": [],
-                        "runtime_ready": False,
-                    }
+                    # Our self-contained grid references no hero bones; the
+                    # destination adapter recomputes scale from its own bundle.
+                    animation = workspace.state.get("animation") or {}
+                    if animation.get("generator") != "weighted-idle-v1":
+                        workspace.state["animation"] = {
+                            "mode": "none", "files": [], "runtime_ready": False,
+                        }
+                    else:
+                        animation["placement"] = {"animation": "idle", "root_y_offset": 0}
                 workspace.save()
                 materialized.append(workspace)
             return StudioWorkspace.deploy_many(materialized, game_dir)

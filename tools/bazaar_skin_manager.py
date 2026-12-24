@@ -22,7 +22,7 @@ from typing import Iterable
 
 
 APP_ID = "1617400"
-MANAGER_VERSION = "1.5.8"
+MANAGER_VERSION = "1.6.0"
 PROJECT_ROOT = Path(
     getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1])
 )
@@ -590,6 +590,23 @@ def recorded_install(record: dict) -> GameInstall:
     )
 
 
+def _compatible_deployment(claim, verified):
+    """Allow older packs whose only difference is a shorter known hash list."""
+    if claim == verified:
+        return True
+    if isinstance(claim, list) and isinstance(verified, list):
+        return len(claim) == len(verified) and all(
+            _compatible_deployment(a, b) for a, b in zip(claim, verified)
+        )
+    if not isinstance(claim, dict) or not isinstance(verified, dict):
+        return False
+    key = "supported_original_sha256"
+    hashes = claim.get(key)
+    return (isinstance(hashes, list) and bool(hashes)
+            and hashes == verified.get(key, [])[:len(hashes)]
+            and {**claim, key: verified.get(key)} == verified)
+
+
 def validate_pack(pack_dir: Path) -> list[str]:
     errors: list[str] = []
     manifest_path = pack_dir / "mod.json"
@@ -644,16 +661,14 @@ def validate_pack(pack_dir: Path) -> list[str]:
                 "match_names",
                 "pixels_per_unit",
                 "scale_multiplier",
-                "additional_deployments",
             ):
                 if replacement.get(field) != verified.get(field):
                     errors.append(
                         f"slot {slot} field {field} does not match verified adapter"
                     )
-            if replacement.get("deployment") != verified.get("deployment"):
-                errors.append(
-                    f"slot {slot} deployment does not match verified adapter"
-                )
+            for field in ("deployment", "additional_deployments"):
+                if not _compatible_deployment(replacement.get(field), verified.get(field)):
+                    errors.append(f"slot {slot} {field} does not match verified adapter")
         relative = replacement.get("file", "")
         asset = (pack_dir / relative).resolve()
         try:
@@ -1865,6 +1880,19 @@ def install_many(
                 suppressed_by_adapter.get(adapter_id, set())
             )
             installed_manifest["animation"] = animation
+            # Assignment workspaces disappear after deployment. Rebind portable
+            # packages to the identical installed assets before persisting them.
+            for item in normalized_spine_requests:
+                if item.get("adapter_id") != adapter_id or not item.get("package"):
+                    continue
+                package = item["package"]
+                root = pack_dest / "animation"
+                paths = {k: root / Path(package[k + "_path"]).name
+                         for k in ("json", "atlas", "texture")}
+                if all(p.is_file() and sha256_file(p) == package[k + "_sha256"]
+                       for k, p in paths.items()):
+                    package["root"] = str(root)
+                    package.update({k + "_path": str(p) for k, p in paths.items()})
             atomic_write_text(
                 installed_manifest_path,
                 serialized_json(installed_manifest),

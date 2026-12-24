@@ -49,6 +49,8 @@ from mod_studio_core import (
     materialized_pack_id,
 )
 from skin_library_core import AssetLibrary, classify_file
+from quick_studio_ui import QuickStudio
+from build_audit import audit_build
 from spine_manager_core import import_spine_package, targets as spine_targets
 from spine_static_preview import (
     HERO_ROOT_X,
@@ -84,14 +86,14 @@ except ImportError:
 
 
 COLORS = {
-    "window": "#11151d",
-    "panel": "#171d27",
-    "panel_alt": "#1d2531",
-    "line": "#2b3545",
-    "text": "#eef2f7",
-    "muted": "#94a1b2",
-    "accent": "#65d4b3",
-    "accent_dark": "#214c45",
+    "window": "#0c151a",
+    "panel": "#15232b",
+    "panel_alt": "#20333d",
+    "line": "#344751",
+    "text": "#f2f4ef",
+    "muted": "#acbcc2",
+    "accent": "#efc783",
+    "accent_dark": "#564529",
     "warning": "#f4bd67",
     "danger": "#ef7b7b",
     "empty": "#242d3a",
@@ -347,7 +349,7 @@ def import_embedded_library_assets(
 
 
 class SkinManagerV12:
-    """Five-page 1.2 manager UI backed by the proven deployment core."""
+    """Integrated manager shell, with the advanced editors kept available."""
 
     def __init__(self) -> None:
         self.root = RootClass()
@@ -397,8 +399,9 @@ class SkinManagerV12:
         if auto_located:
             self._save_settings()
         self._build_ui()
-        self._refresh_everything()
-        self.root.after(1500, self._auto_check_for_updates)
+        self._refresh_global_status()
+        if "--self-test-v12-ui" not in sys.argv:
+            self.root.after(1500, self._auto_check_for_updates)
 
     # ---------- persisted state ----------
 
@@ -526,17 +529,23 @@ class SkinManagerV12:
             padding=(17, 9),
             font=("Microsoft YaHei UI", 10, "bold"),
         )
-        style.map("Accent.TButton", background=[("active", "#79e3c3"), ("disabled", "#45635d")])
+        style.map("Accent.TButton", background=[("disabled", "#435155"), ("active", "#ffdf9d")])
         style.configure("Danger.TButton", background="#5b292f", foreground="#ffdce0", padding=(13, 8))
         style.configure("TButton", padding=(10, 7))
         style.configure("TEntry", padding=6)
         style.configure("TCombobox", padding=6)
         style.configure("Treeview", rowheight=30, background=COLORS["panel_alt"], fieldbackground=COLORS["panel_alt"])
         style.configure("TNotebook", background=COLORS["window"], borderwidth=0)
-        style.configure("TNotebook.Tab", padding=(18, 10))
+        style.configure("TNotebook.Tab", padding=(15, 9))
+        style.map("TNotebook.Tab", background=[("selected", COLORS["panel_alt"])],
+                  foreground=[("selected", COLORS["accent"])])
+        style.map("TButton", background=[("active", COLORS["line"])])
+        style.map("TCombobox", fieldbackground=[("readonly", COLORS["panel_alt"])],
+                  foreground=[("readonly", COLORS["text"])])
+        style.configure("Header.TLabel", background=COLORS["window"], foreground=COLORS["muted"])
 
     def _build_ui(self) -> None:
-        outer = ttk.Frame(self.root, style="Window.TFrame", padding=20)
+        outer = ttk.Frame(self.root, style="Window.TFrame", padding=(18, 12))
         outer.pack(fill="both", expand=True)
         header = ttk.Frame(outer, style="Window.TFrame")
         header.pack(fill="x", pady=(0, 12))
@@ -545,7 +554,7 @@ class SkinManagerV12:
             text=f"The Bazaar 皮肤管理器 · v{MANAGER_VERSION}",
             style="Title.TLabel",
         ).pack(side="left")
-        self.global_status = ttk.Label(header, text="正在扫描游戏…", style="Muted.TLabel")
+        self.global_status = ttk.Label(header, text="正在扫描游戏…", style="Header.TLabel")
         self.global_status.pack(side="right", padx=(12, 0))
         self.launch_button = ttk.Button(
             header,
@@ -554,15 +563,18 @@ class SkinManagerV12:
             command=self._launch_game,
         )
         self.launch_button.pack(side="right", padx=(8, 0))
+        self.update_link = ttk.Button(header, command=lambda: self.pages.select(self.settings_page))
 
         self.pages = ttk.Notebook(outer)
         self.pages.pack(fill="both", expand=True)
+        self.quick_page = ttk.Frame(self.pages, padding=16)
         self.deployment_page = ttk.Frame(self.pages, padding=16)
         self.management_page = ttk.Frame(self.pages, padding=16)
         self.creation_page = ttk.Frame(self.pages, padding=12)
         self.animation_page = ttk.Frame(self.pages, padding=16)
         self.settings_page = ttk.Frame(self.pages, padding=16)
         for frame, title in (
+            (self.quick_page, "一键制作"),
             (self.deployment_page, "皮肤部署"),
             (self.management_page, "皮肤管理"),
             (self.creation_page, "皮肤制作"),
@@ -571,19 +583,25 @@ class SkinManagerV12:
         ):
             self.pages.add(frame, text=title)
         self.pages.bind("<<NotebookTabChanged>>", self._page_changed)
+        self.quick = QuickStudio(self, self.quick_page, COLORS, DND_FILES if DND_AVAILABLE else None)
         self._build_deployment_page()
         self._build_management_page()
-        self._build_creation_page()
         self._build_animation_page()
         self._build_settings_page()
 
     def _page_changed(self, _event=None) -> None:
         selected = self.pages.select()
+        if hasattr(self, "quick"):
+            self.quick.activate()
+            if selected == str(self.quick_page):
+                self.quick.refresh()
         if selected == str(self.management_page):
             self._refresh_pack_gallery()
             self._refresh_asset_gallery()
         elif selected == str(self.deployment_page):
             self._refresh_deployment_rows()
+        elif selected == str(self.creation_page) and not hasattr(self, "generator"):
+            self._build_creation_page()
         elif selected == str(self.settings_page):
             self._refresh_settings_status()
 
@@ -602,6 +620,7 @@ class SkinManagerV12:
         self.deploy_button.pack(side="right")
         ttk.Button(toolbar, text="取消全部部署", style="Danger.TButton", command=self._undeploy_all).pack(side="right", padx=(0, 8))
         ttk.Button(toolbar, text="刷新", command=self._rescan_game).pack(side="right", padx=(0, 8))
+        ttk.Button(toolbar, text="兼容性体检", command=self._audit_game).pack(side="right", padx=(0, 8))
 
         frame = ttk.Frame(page, style="Alt.TFrame")
         frame.grid(row=1, column=0, sticky="nsew")
@@ -707,6 +726,8 @@ class SkinManagerV12:
         ):
             pack = workspace.state.get("pack") or {}
             label = f"{pack.get('name') or pack.get('id')} · v{pack.get('version') or '0.1.0'}"
+            if any(previous == label for _, previous, _ in result):
+                label += f" · {pack['id'][-8:]}"
             result.append((path, label, workspace))
         return result
 
@@ -985,7 +1006,7 @@ class SkinManagerV12:
         )
         filter_box.grid(row=0, column=2, padx=(8, 0))
         filter_box.bind("<<ComboboxSelected>>", lambda _event: self._refresh_pack_gallery())
-        ttk.Button(toolbar, text="新建皮肤", command=lambda: self.pages.select(self.creation_page)).grid(row=0, column=3, padx=(8, 0))
+        ttk.Button(toolbar, text="新建皮肤", command=lambda: self.pages.select(self.quick_page)).grid(row=0, column=3, padx=(8, 0))
         ttk.Button(toolbar, text="导入皮肤包 ZIP…", command=self._import_pack_zip).grid(row=0, column=4, padx=(8, 0))
         self.pack_canvas, self.pack_cards, _ = self._gallery(tab)
         footer = ttk.Frame(tab)
@@ -1006,6 +1027,9 @@ class SkinManagerV12:
             state="disabled",
         )
         self.pack_spine.pack(side="left", padx=(8, 0))
+        self.pack_quick = ttk.Button(actions, text="生成待机", state="disabled",
+                                     command=lambda: self.quick.open_pack(self.selected_pack_path))
+        self.pack_quick.pack(side="left", padx=(8, 0))
         self.pack_export = ttk.Button(actions, text="导出 ZIP", command=self._export_pack, state="disabled")
         self.pack_export.pack(side="left", padx=(8, 0))
         self.pack_delete = ttk.Button(actions, text="删除", style="Danger.TButton", command=self._delete_pack, state="disabled")
@@ -1125,6 +1149,9 @@ class SkinManagerV12:
             and (workspace.state.get("animation") or {}).get("files")
         )
         self.pack_spine.configure(state="normal" if has_spine else "disabled")
+        self.pack_quick.configure(
+            state="normal" if workspace and workspace.visual_path("standing_overlay") else "disabled",
+            text="预览待机" if workspace and (workspace.state.get("animation") or {}).get("generator") == "weighted-idle-v1" else "生成待机")
         if workspace:
             pack = workspace.state.get("pack") or {}
             text = f"{ellipsize(pack.get('name'), 45)} · {ellipsize(pack.get('id'), 42)} · v{ellipsize(pack.get('version'), 16)} · {ellipsize(path, 70)}"
@@ -1630,7 +1657,7 @@ class SkinManagerV12:
         )
         ttk.Checkbutton(
             updates,
-            text="启动时自动检查 GitHub 正式版",
+            text="启动时自动检查并预下载正式版（安装前确认）",
             variable=self.auto_update_var,
             command=self._save_update_preference,
         ).grid(row=1, column=0, sticky="w", pady=(10, 0))
@@ -1751,6 +1778,7 @@ class SkinManagerV12:
             return
         assert release is not None
         self.latest_release = release
+        self.update_link.pack_forget()
         if not release.get("update_available"):
             self.install_update_button.configure(state="disabled")
             self.update_status.configure(
@@ -1770,18 +1798,43 @@ class SkinManagerV12:
             text=f"发现正式版 v{version}；安装包会在下载后校验 SHA-256。",
             foreground=COLORS["accent"],
         )
-        already_notified = str(self.settings.get("last_notified_version") or "")
-        if not manual and already_notified != version:
-            self.settings["last_notified_version"] = version
-            self._save_settings()
-            if messagebox.askyesno(
-                "发现软件更新",
-                f"GitHub 已发布 v{version}。现在下载、校验并安装吗？",
-                parent=self.root,
-            ):
-                self._download_available_update(confirm=False)
+        self.update_link.configure(text=f"更新 v{version}", command=lambda: self.pages.select(self.settings_page))
+        self.update_link.pack(side="right", padx=6)
+        if not manual and self.auto_update_var.get():
+            self._stage_update(release)
+
+    def _stage_update(self, release):
+        # Prefetch independently: a network transfer must not lock the editor,
+        # stop a running deployment or close the program.
+        self.update_check_running = True
+        self.check_update_button.configure(state="disabled")
+        self.install_update_button.configure(state="disabled")
+        version = release["version"]
+        self.update_status.configure(text=f"后台下载并校验 v{version}…")
+
+        def finish(error):
+            self.update_check_running = False
+            self.check_update_button.configure(state="normal")
+            self.install_update_button.configure(state="normal", text="重试安装" if error else "安装更新")
+            if error:
+                self.update_status.configure(text=f"预下载失败：{error}", foreground=COLORS["warning"])
+            else:
+                self.update_status.configure(text=f"v{version} 已校验，保存工作后即可安装。")
+                self.update_link.configure(text=f"安装 v{version}", command=self._download_available_update)
+
+        def worker():
+            try:
+                download_release_installer(release, manager_root() / "updates")
+            except Exception as exc:
+                self.root.after(0, finish, str(exc))
+            else:
+                self.root.after(0, finish, None)
+
+        threading.Thread(target=worker, daemon=True).start()
 
     def _download_available_update(self, *, confirm: bool = True) -> None:
+        if self.busy or self.update_check_running:
+            return
         release = self.latest_release
         if not release or not release.get("update_available"):
             self._check_for_updates(manual=True)
@@ -1789,7 +1842,7 @@ class SkinManagerV12:
         version = str(release["version"])
         if confirm and not messagebox.askyesno(
             "安装软件更新",
-            f"下载 GitHub 正式版 v{version}，校验 SHA-256 后关闭当前程序并升级？",
+            f"请先保存编辑。校验 GitHub 正式版 v{version} 后关闭当前程序并升级？",
             parent=self.root,
         ):
             return
@@ -1933,13 +1986,38 @@ class SkinManagerV12:
             return
         self.selected_pack_path = str(workspace.directory)
         self._refresh_everything()
+        self._select_pack(self.selected_pack_path)
+        if (workspace.state.get("animation") or {}).get("generator") == "weighted-idle-v1":
+            self.quick.open_pack(self.selected_pack_path)
 
     def _use_pack(self) -> None:
-        if not self.selected_pack_path:
+        workspace = self.workspaces.get(self.selected_pack_path or "")
+        if workspace:
+            self.plan_workspace(workspace)
+
+    def plan_workspace(self, workspace) -> None:
+        if self.busy:
             return
-        self.mapping_models.append({"pack_path": self.selected_pack_path, "target_key": "", "enabled": True})
-        self.pages.select(self.deployment_page)
+        if self.mapping_rows:
+            self._sync_mapping_models()
+        target = workspace.state["target"]
+        key = f"{target['hero']}|{target['skin']}"
+        path = str(workspace.directory)
+        row = next((m for m in self.mapping_models if m.get("target_key") == key), None)
+        if row and row.get("pack_path") not in ("", path) and not messagebox.askyesno(
+            "更换计划中的皮肤？", f"{target['hero']} 已有皮肤。只更换此项计划，不修改游戏或删除旧包？",
+            parent=self.root
+        ):
+            return
+        change = {"pack_path": path, "target_key": key, "enabled": True}
+        if row is None:
+            self.mapping_models.append(change)
+        else:
+            row.update(change)
         self._refresh_deployment_rows()
+        self._sync_mapping_models()
+        self._save_settings()
+        self.pages.select(self.deployment_page)
 
     def _edit_pack(self) -> None:
         workspace = self.workspaces.get(self.selected_pack_path or "")
@@ -1947,6 +2025,8 @@ class SkinManagerV12:
             return
         try:
             self.active_creation_workspace = workspace
+            if not hasattr(self, "generator"):
+                self._build_creation_page()
             self.pages.select(self.creation_page)
             self.root.update_idletasks()
             authoring = (getattr(workspace, "state", {}) or {}).get("authoring") or {}
@@ -2191,6 +2271,33 @@ class SkinManagerV12:
             ),
         )
 
+    def _audit_game(self) -> None:
+        if self.busy:
+            return
+        directory = self.game_dir_override
+
+        def progress(label):
+            self.root.after(0, lambda: self.global_status.configure(text=label.split("  ")[0] + " 正在校验资源…"))
+
+        def complete(report):
+            self._finish_action("", "", popup=False)
+            bundles = report["bundles"]
+            voice = report["voice"]
+            notes = report["issues"]
+            count = len(bundles)
+            details = (
+                f"Steam {report['build']} · 离线检查，未写入游戏\n\n"
+                f"资源包回读  {count}/{report['expected']}    纹理  {sum(b['textures'] for b in bundles)}\n"
+                f"Spine 骨骼  {sum(bool(b['spine']) for b in bundles)}    "
+                f"已匹配英雄语音  {voice.get('checked', 0) - len(voice.get('missing', []))}\n"
+                f"新文件指纹  {sum(not b['known'] for b in bundles)}\n\n"
+                + ("\n".join(notes[:5]) if notes else "离线结构检查通过。实际播放仍需在游戏中确认。")
+            )
+            (messagebox.showwarning if notes else messagebox.showinfo)("兼容性体检", details, parent=self.root)
+
+        self._background("正在检查游戏资源…",
+                         lambda: audit_build(preferred_game_install(directory), progress), complete)
+
     def _rescan_game(self) -> None:
         try:
             self.catalog = discovered_catalog(self.game_dir_override)
@@ -2200,10 +2307,18 @@ class SkinManagerV12:
         self._refresh_everything()
 
     def _background(self, status: str, operation, complete) -> None:
+        if self.busy:
+            return
         self.busy = True
         self.deploy_button.configure(state="disabled")
         self.launch_button.configure(state="disabled")
         self.global_status.configure(text=status, foreground=COLORS["warning"])
+
+        def finish(result):
+            try:
+                complete(result)
+            except Exception as error:
+                self._background_error(error, traceback.format_exc())
 
         def worker() -> None:
             try:
@@ -2212,12 +2327,14 @@ class SkinManagerV12:
                 details = traceback.format_exc()
                 self.root.after(0, lambda caught=error, trace=details: self._background_error(caught, trace))
             else:
-                self.root.after(0, lambda: complete(result))
+                self.root.after(0, lambda: finish(result))
 
         threading.Thread(target=worker, daemon=True).start()
 
     def _background_error(self, error: Exception, details: str) -> None:
         self.busy = False
+        self.quick.generate.configure(state="normal" if self.quick.preview else "disabled")
+        self.quick.status.set("操作失败，请检查输入后重试。")
         self.deploy_button.configure(state="normal")
         self.launch_button.configure(state="normal")
         self._show_error("操作失败", error, details=details)
@@ -2356,19 +2473,37 @@ class SkinManagerV12:
         messagebox.showerror(title, str(error), parent=self.root)
 
     def self_test_layout(self) -> None:
+        self.root.attributes("-alpha", 0)
         self.root.geometry("1120x720+0+0")
         self.root.update_idletasks()
         self.root.update()
+        if sys.platform == "win32" and self.root.state() == "iconic":
+            # A hidden build runner can start Tk minimized (-32000,-32000).
+            # Map only this transparent test window without activating it;
+            # otherwise even correctly laid-out controls are all unmapped.
+            import ctypes
+
+            frame = ctypes.c_void_p(int(self.root.wm_frame(), 16))
+            ctypes.windll.user32.ShowWindow(frame, 4)  # SW_SHOWNOACTIVATE
+            self.root.update()
         bottom = self.root.winfo_rooty() + self.root.winfo_height()
-        for button in (self.launch_button, self.deploy_button):
+        for button in (self.launch_button, self.quick.generate):
             if not button.winfo_ismapped() or button.winfo_rooty() + button.winfo_height() > bottom:
                 raise RuntimeError(f"关键按钮不可见：{button.cget('text')}")
-        if self.pages.tab(self.pages.select(), "text") != "皮肤部署":
-            raise RuntimeError("默认页面必须是皮肤部署。")
-        expected = ["皮肤部署", "皮肤管理", "皮肤制作", "动画导入", "设置"]
+        if self.pages.tab(self.pages.select(), "text") != "一键制作":
+            raise RuntimeError("默认页面必须是一键制作。")
+        if not self.quick.generate.winfo_ismapped() or not self.quick.targets:
+            raise RuntimeError("一键生成和职业列表必须可用。")
+        self.pages.select(self.deployment_page)
+        self.root.update()
+        if not self.deploy_button.winfo_ismapped() or self.deploy_button.winfo_rooty() + self.deploy_button.winfo_height() > bottom:
+            raise RuntimeError("部署按钮不可见。")
+        expected = ["一键制作", "皮肤部署", "皮肤管理", "皮肤制作", "动画导入", "设置"]
         actual = [self.pages.tab(index, "text") for index in range(self.pages.index("end"))]
         if actual != expected:
             raise RuntimeError(f"一级导航错误：{actual}")
+        self.pages.select(self.creation_page)
+        self.root.update()
         creation_modes = [
             self.creation_modes.tab(index, "text")
             for index in range(self.creation_modes.index("end"))

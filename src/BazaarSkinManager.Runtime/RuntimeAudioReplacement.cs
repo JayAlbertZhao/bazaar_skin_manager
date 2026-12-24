@@ -310,7 +310,7 @@ namespace BazaarSkinManager.TheBazaar
                 {
                     return true;
                 }
-                if (ReadStaticBoolean(__instance.GetType(), "LateCardAudioLoad"))
+                if (ReadBooleanField(__instance, "LateCardAudioLoad"))
                 {
                     return true;
                 }
@@ -995,20 +995,17 @@ namespace BazaarSkinManager.TheBazaar
                 CultureInfo.InvariantCulture);
         }
 
-        private static bool ReadStaticBoolean(Type type, string name)
+        private static bool ReadBooleanField(object instance, string name)
         {
-            FieldInfo field = type.GetField(
-                name,
-                BindingFlags.Static |
-                BindingFlags.Public |
-                BindingFlags.NonPublic);
-            if (field == null)
+            // LateCardAudioLoad moved from a static field to an instance
+            // field. Unknown layouts must still fall back to the game's VO.
+            Type type = instance.GetType();
+            FieldInfo field = AccessTools.Field(type, name);
+            if (field == null || field.FieldType != typeof(bool))
             {
                 throw new MissingFieldException(type.FullName, name);
             }
-            return Convert.ToBoolean(
-                field.GetValue(null),
-                CultureInfo.InvariantCulture);
+            return (bool)field.GetValue(field.IsStatic ? null : instance);
         }
 
         private static bool InvokeBoolean(

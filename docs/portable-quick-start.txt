@@ -3,8 +3,10 @@ The Bazaar Skin Manager - Portable quick start
 1. Extract the entire portable ZIP to a normal folder.
 2. Run TheBazaarModManager.exe.
 3. Confirm the detected Steam installation or choose the game folder manually.
-4. Obtain a compatible skin-pack ZIP from its creator.
-5. Drag the ZIP onto the package area and review the imported slots.
+4. In Quick Studio, choose one transparent character image and a hero.
+   Background and icon are optional. Preview the idle, then generate a pack.
+   Alternatively, import a skin-pack ZIP from the skin library.
+5. Add the pack to the deployment plan and review the selected hero.
 6. Close The Bazaar and select DEPLOY.
    If BepInEx is absent, the manager installs its verified official BepInEx
    5.4.23.5 bootstrap automatically. BazaarPlusPlus is not required.
@@ -14,3 +16,7 @@ The Bazaar Skin Manager - Portable quick start
 Unfilled slots continue using original game assets. After a Steam update, open
 the manager and review deployment status before redeploying. The manager
 restores only files recorded in its verified install manifest.
+
+The manager automatically checks for stable releases and predownloads
+verified installers by default. Confirm installation after saving your edits.
+You can turn background checks and downloads off in Settings.

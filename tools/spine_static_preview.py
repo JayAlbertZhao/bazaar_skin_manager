@@ -15,9 +15,8 @@ from spine_manager_core import (
     SpinePackage,
     SpineTarget,
     _binary_bounds,
-    _named,
     _unitypy,
-    atlas_scale,
+    automatic_spine_scale,
     installation_manifest,
 )
 
@@ -90,16 +89,10 @@ def calculate_preview_metrics(
     UnityPy = _unitypy(target.unity_version)
     environment = UnityPy.load(source_bundle.read_bytes())
     _x, _y, _width, original_height = _binary_bounds(environment, target.prefix)
-    _atlas_item, original_atlas = _named(environment, "TextAsset", target.prefix + ".atlas")
-    original_atlas_scale = atlas_scale(original_atlas.m_Script)
     replacement = json.loads(package.json_path.read_text(encoding="utf-8-sig"))
-    replacement_height = float(replacement["skeleton"]["height"])
-    skeleton_data_scale = (
-        0.01
-        * (original_height / original_atlas_scale)
-        / (replacement_height / package.atlas_scale)
-        * scale_multiplier
-    )
+    skeleton_data_scale = automatic_spine_scale(
+        environment, target.prefix, package, original_height, replacement
+    ) * scale_multiplier
     return PreviewMetrics(
         skeleton_data_scale=skeleton_data_scale,
         reference_pixels_per_spine_unit=(
@@ -403,7 +396,7 @@ def render_setup_pose(package: SpinePackage, pixels_per_spine_unit: float = 2.5)
             triangles = [int(value) for value in attachment.get("triangles") or []]
             raw_uvs = attachment.get("uvs") or []
             uvs = [
-                (float(raw_uvs[index]) * texture.width, (1.0 - float(raw_uvs[index + 1])) * texture.height)
+                (float(raw_uvs[index]) * texture.width, float(raw_uvs[index + 1]) * texture.height)
                 for index in range(0, len(raw_uvs), 2)
             ]
         if not vertices or len(vertices) != len(uvs):

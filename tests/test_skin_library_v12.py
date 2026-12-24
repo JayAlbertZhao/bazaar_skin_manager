@@ -728,11 +728,11 @@ class ManagerV12SurfaceTests(unittest.TestCase):
             manager.generator.edit_workspace.assert_not_called()
             manager._save_settings.assert_called_once_with()
 
-    def test_ui_exposes_exact_five_primary_pages_and_visual_mapping(self) -> None:
+    def test_ui_exposes_quick_creation_and_visual_mapping(self) -> None:
         source = (ROOT / "tools" / "bazaar_skin_manager_ui_v12.py").read_text(
             encoding="utf-8"
         )
-        for title in ("皮肤部署", "皮肤管理", "皮肤制作", "动画导入", "设置"):
+        for title in ("一键制作", "皮肤部署", "皮肤管理", "皮肤制作", "动画导入", "设置"):
             self.assertIn(f'"{title}"', source)
         self.assertIn('text="自定义皮肤"', source)
         self.assertIn('text="被替换皮肤"', source)

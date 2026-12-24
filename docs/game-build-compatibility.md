@@ -27,6 +27,36 @@ Manager patch can be retired without first publishing the new hashes. This
 accepts partial cosmetic degradation in order to keep the game and utility
 usable, while retaining backups and warnings for later review.
 
+## Build 27551845 (2026-12-24)
+
+- Installed and target builds match; Steam state 4. The executable matches
+  26592248. Runtime DLL SHA-256:
+  `8fb1e64263de4cdb6b09fcf1bd6a0eb0b6b0ed75a41dc82fe2e66780b615c920`;
+  catalog.hash: `969367c7d303d90736325d134c8ce720bb23b6524ec9fb596a80f9c1ef545a62`.
+- Run `python tools/build_audit.py` in the manager venv. All 24 bundles were
+  new on disk, none matched the previous Manager patches. The 33 distinct
+  raster writes passed round trip with no catalog patch. Nine skeletons
+  (including Karnok's creature) use Spine 4.2.23 or 4.2.43.
+- The hero FMOD bank changed. All 136 hero slot-to-event bindings matched
+  the current AudioSO GUIDs. This does not test selectors, merchant/menu
+  events, voice playback or volume in game.
+- In a scratch installation, a native animated Mak pack and a generated
+  pack retargeted to Vanessa composed with raster replacements. All six
+  bundles and the rest of the ten input files matched their initial
+  hashes after undeploy.
+- Live Steam client `1.0.13638`, Manager 1.6.0: a normal (unranked)
+  Vanessa run reached the first choice of Day 2. Checked hero selection,
+  shops and events, PvE, rewards, level-up, PvP versus Karnok, and Day Begin.
+  The local portrait and standing art appeared on the intended side and the
+  original opponent remained visible. No Manager warnings or errors. This
+  opponent had no assigned pack, so this run does not cover a mirrored match
+  or both opponent routing markers in the log verifier.
+- Mak 01/A's native skeleton has opposite X signs at the local PvP and
+  Day Begin pivots. Checked the compiled correction against those scales
+  and the current pack manifest with a simulated transform. Verified the
+  client's instance field for `LateCardAudioLoad` and regression-tested both
+  field layouts in the DLL. These checks do not verify in-game audio playback.
+
 ## Build 26592248 (2026-11-12)
 
 ### Update evidence

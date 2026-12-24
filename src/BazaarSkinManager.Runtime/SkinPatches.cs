@@ -437,6 +437,12 @@ namespace BazaarSkinManager.TheBazaar
                     .LastOrDefault();
             if (renderer != null)
             {
+                Sprite standing = pack.Sprite("standing_overlay");
+                if (standing == null)
+                {
+                    AlignNativeDayBegin(requestedPlacement, placementName, pack);
+                    return result;
+                }
                 SkinEditVisibleOverlayAttacher attacher =
                     root.GetComponent<SkinEditVisibleOverlayAttacher>();
                 if (attacher == null)
@@ -446,7 +452,7 @@ namespace BazaarSkinManager.TheBazaar
                 }
                 attacher.Configure(
                     placementName,
-                    pack.Sprite("standing_overlay"),
+                    standing,
                     pack);
                 Plugin.Log.LogInfo(
                     "Resolved exact SkinEdit placement " + placementName +
@@ -463,6 +469,35 @@ namespace BazaarSkinManager.TheBazaar
                     placementName + " before display on " + root.name + ".");
             }
             return result;
+        }
+
+        private static void AlignNativeDayBegin(
+            Transform placement, string placementName, RuntimePack pack)
+        {
+            // Mak 01/A uses negative X on the local PvP skeleton pivot but
+            // positive X on Day Begin. Match its facing on the instantiated
+            // transition only, not on the shared Spine data or menu skin.
+            PackAnimation animation = pack.Manifest.Animation;
+            if (placementName != "EndOfDayScreen" ||
+                pack.Manifest.Target.Skin != "Skin_MAK_01/A" ||
+                animation == null || !animation.RuntimeReady ||
+                animation.SuppressVisualSlots == null ||
+                !animation.SuppressVisualSlots.Contains(
+                    "standing_overlay", StringComparer.OrdinalIgnoreCase))
+            {
+                return;
+            }
+            Transform pivot = placement.Find("EndOfDayScreen Skeleton");
+            if (pivot == null)
+            {
+                Plugin.Log.LogWarning("Missing native Day Begin skeleton pivot.");
+                return;
+            }
+            Vector3 scale = pivot.localScale;
+            scale.x = -Math.Abs(scale.x);
+            pivot.localScale = scale;
+            Plugin.Log.LogInfo("Aligned native SkinEdit placement EndOfDayScreen: " +
+                "skeletonScale=" + scale + ".");
         }
     }
 

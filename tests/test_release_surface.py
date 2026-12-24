@@ -53,7 +53,7 @@ class ReleaseSurfaceTests(unittest.TestCase):
         workflow = (ROOT / ".github" / "workflows" / "release.yml").read_text(
             encoding="utf-8"
         )
-        self.assertIn('default: "1.5.8"', workflow)
+        self.assertIn('default: "1.6.0"', workflow)
         self.assertIn('if ($tag.EndsWith("-experimental"))', workflow)
         self.assertNotIn("v1.0.0-experimental", workflow)
         self.assertNotIn("1.0.0 (experimental)", workflow)
@@ -76,7 +76,7 @@ class ReleaseSurfaceTests(unittest.TestCase):
                 encoding="utf-8-sig"
             )
         )
-        self.assertEqual(metadata["version"], "1.5.8")
+        self.assertEqual(metadata["version"], "1.6.0")
         self.assertEqual(metadata["bytes"], runtime.stat().st_size)
         self.assertEqual(
             metadata["sha256"], hashlib.sha256(runtime.read_bytes()).hexdigest()
@@ -150,9 +150,8 @@ class ReleaseSurfaceTests(unittest.TestCase):
         self.assertIn("FMOD runtime required by UnityPy is missing", build)
         self.assertIn("--self-test-release-runtime", build)
         self.assertIn("Frozen release runtime self-test failed", build)
-        self.assertIn('$managerAssets = Join-Path $root "manager\\assets"', build)
-        self.assertIn("$managerAssetArguments", build)
-        self.assertIn("building without optional preview assets", build)
+        for private in ("manager\\assets", "generator-projects", "releases\\private", "packs\\"):
+            self.assertNotIn(private, build)
         self.assertIn("--self-test-v12-ui", build)
         self.assertIn("Frozen integrated UI self-test failed", build)
         self.assertLess(

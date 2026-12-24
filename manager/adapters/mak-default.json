@@ -8,7 +8,8 @@
     "24570932",
     "24720155",
     "25135007",
-    "26592248"
+    "26592248",
+    "27551845"
   ],
   "target": {
     "game": "the-bazaar",
@@ -46,7 +47,8 @@
           "29c0bb812b91c453aee56620f09a64cf49c57458210975f230becb8e95f3cd55",
           "6038715302da406eb79d038074ba7731890cb03d91bbb29113fe4c52a4ca32a7",
           "b1ea449e7efbe338303778ff347399536e4bd3ae5fb48c29caa89d12a32f9989",
-          "f2d4865e4f8247d53046526ee80908f2de2f1e32a76a10a0e9627c7f74d99c62"
+          "f2d4865e4f8247d53046526ee80908f2de2f1e32a76a10a0e9627c7f74d99c62",
+          "c5e96ce85478ab7343b69447a8b5e9f16793eca629b220d84189d39356ae4fc1"
         ]
       },
       "match_names": [
@@ -68,7 +70,8 @@
           "29c0bb812b91c453aee56620f09a64cf49c57458210975f230becb8e95f3cd55",
           "6038715302da406eb79d038074ba7731890cb03d91bbb29113fe4c52a4ca32a7",
           "b1ea449e7efbe338303778ff347399536e4bd3ae5fb48c29caa89d12a32f9989",
-          "f2d4865e4f8247d53046526ee80908f2de2f1e32a76a10a0e9627c7f74d99c62"
+          "f2d4865e4f8247d53046526ee80908f2de2f1e32a76a10a0e9627c7f74d99c62",
+          "c5e96ce85478ab7343b69447a8b5e9f16793eca629b220d84189d39356ae4fc1"
         ]
       },
       "match_names": [
@@ -99,7 +102,8 @@
           "29c0bb812b91c453aee56620f09a64cf49c57458210975f230becb8e95f3cd55",
           "6038715302da406eb79d038074ba7731890cb03d91bbb29113fe4c52a4ca32a7",
           "b1ea449e7efbe338303778ff347399536e4bd3ae5fb48c29caa89d12a32f9989",
-          "f2d4865e4f8247d53046526ee80908f2de2f1e32a76a10a0e9627c7f74d99c62"
+          "f2d4865e4f8247d53046526ee80908f2de2f1e32a76a10a0e9627c7f74d99c62",
+          "c5e96ce85478ab7343b69447a8b5e9f16793eca629b220d84189d39356ae4fc1"
         ]
       },
       "match_names": [
@@ -121,7 +125,8 @@
           "29c0bb812b91c453aee56620f09a64cf49c57458210975f230becb8e95f3cd55",
           "6038715302da406eb79d038074ba7731890cb03d91bbb29113fe4c52a4ca32a7",
           "b1ea449e7efbe338303778ff347399536e4bd3ae5fb48c29caa89d12a32f9989",
-          "f2d4865e4f8247d53046526ee80908f2de2f1e32a76a10a0e9627c7f74d99c62"
+          "f2d4865e4f8247d53046526ee80908f2de2f1e32a76a10a0e9627c7f74d99c62",
+          "c5e96ce85478ab7343b69447a8b5e9f16793eca629b220d84189d39356ae4fc1"
         ]
       },
       "match_names": [
@@ -143,7 +148,8 @@
           "29c0bb812b91c453aee56620f09a64cf49c57458210975f230becb8e95f3cd55",
           "6038715302da406eb79d038074ba7731890cb03d91bbb29113fe4c52a4ca32a7",
           "b1ea449e7efbe338303778ff347399536e4bd3ae5fb48c29caa89d12a32f9989",
-          "f2d4865e4f8247d53046526ee80908f2de2f1e32a76a10a0e9627c7f74d99c62"
+          "f2d4865e4f8247d53046526ee80908f2de2f1e32a76a10a0e9627c7f74d99c62",
+          "c5e96ce85478ab7343b69447a8b5e9f16793eca629b220d84189d39356ae4fc1"
         ]
       },
       "match_names": [
@@ -180,7 +186,8 @@
           512
         ],
         "supported_original_sha256": [
-          "d9fd4171ac4ff05c8587af620b3c52cf9b6cdd1d8043541031bd225793355b52"
+          "d9fd4171ac4ff05c8587af620b3c52cf9b6cdd1d8043541031bd225793355b52",
+          "dc06638c5e3efea5fc441d5fbb247ef5499cf88eb37d0bb0fa2d03c4c3642edb"
         ]
       },
       "direct_only": true,
@@ -199,7 +206,8 @@
         ],
         "supported_original_sha256": [
           "792a71ccee0b9cd5739b4216e95a6ce173db317dc4faaea2c372172ccccb1bb9",
-          "87e71e3223e93760f3c9ddcc07ea2e21774b2c8b8f0bf92b38a745b562fba1e8"
+          "87e71e3223e93760f3c9ddcc07ea2e21774b2c8b8f0bf92b38a745b562fba1e8",
+          "4935f5476949448ae1797f1e16eb35c1e2658f5681f7dea1129697045abf4a07"
         ],
         "target_candidates": [
           "TheBazaar_Data/StreamingAssets/aa/StandaloneWindows64/defaultlocalgroup_assets_icon_flatrough_mak_tui.bundle",
@@ -236,13 +244,14 @@
     "enabled": true,
     "target": {
       "game": "The Bazaar",
-      "steam_build": "26592248",
+      "steam_build": "27551845",
       "supported_builds": [
         "24001960",
         "24570932",
         "24720155",
         "25135007",
-        "26592248"
+        "26592248",
+        "27551845"
       ],
       "hero": "Mak"
     },

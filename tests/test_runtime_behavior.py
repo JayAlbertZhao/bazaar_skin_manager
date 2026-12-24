@@ -20,7 +20,7 @@ BEPINEX_ARCHIVE = (
 )
 
 
-def copy_harmony_runtime(destination: Path) -> Path:
+def copy_harmony_runtime(destination: Path, *, include_host: bool = True) -> Path:
     with zipfile.ZipFile(BEPINEX_ARCHIVE) as archive:
         for member in archive.infolist():
             relative = Path(member.filename)
@@ -28,12 +28,33 @@ def copy_harmony_runtime(destination: Path) -> Path:
                 len(relative.parts) == 3
                 and relative.parts[:2] == ("BepInEx", "core")
                 and relative.suffix.casefold() == ".dll"
+                and (include_host or relative.name != "BepInEx.dll")
             ):
                 (destination / relative.name).write_bytes(archive.read(member))
     return destination / "0Harmony.dll"
 
 
 class RuntimeBehaviorTests(unittest.TestCase):
+    def test_compiled_day_begin_facing_and_voice_layouts(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            # Only the Unity and BepInEx host types are provided by the fixture.
+            copy_harmony_runtime(directory, include_host=False)
+            executable = directory / "PresentationRegression.exe"
+            manifest = directory / "mod.json"
+            manifest.write_text(json.dumps({
+                "target": {"skin": "Skin_MAK_01/A"},
+                "animation": {
+                    "runtime_ready": True,
+                    "suppress_visual_slots": ["standing_overlay"],
+                },
+            }), encoding="utf-8")
+            subprocess.run([
+                str(CSC), "/nologo", "/reference:System.Runtime.Serialization.dll",
+                f"/out:{executable}", str(ROOT / "tests" / "PresentationRegression.cs"),
+            ], check=True)
+            subprocess.run([str(executable), str(RUNTIME), str(manifest)], check=True)
+
     def test_native_wardrobe_shield_removes_only_broken_bpp_patches(
         self,
     ) -> None:

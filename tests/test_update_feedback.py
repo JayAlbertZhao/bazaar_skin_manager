@@ -105,6 +105,13 @@ class UpdateServiceTests(unittest.TestCase):
             self.assertEqual(output.read_bytes(), installer_bytes)
             self.assertEqual(result["sha256"], digest)
 
+            cached = mock.Mock(side_effect=opener)
+            update_service.download_release_installer(release, Path(temp), opener=cached)
+            self.assertEqual([c.args[0].full_url for c in cached.call_args_list], [sidecar_url])
+            output.write_bytes(b"!" * len(installer_bytes))
+            update_service.download_release_installer(release, Path(temp), opener=cached)
+            self.assertEqual(output.read_bytes(), installer_bytes)
+
             release["assets"][0]["digest"] = "sha256:" + "f" * 64
             with self.assertRaisesRegex(RuntimeError, "disagree"):
                 update_service.download_release_installer(

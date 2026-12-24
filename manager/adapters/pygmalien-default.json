@@ -7,7 +7,8 @@
     "24570932",
     "24720155",
     "25135007",
-    "26592248"
+    "26592248",
+    "27551845"
   ],
   "target": {
     "game": "the-bazaar",
@@ -52,7 +53,8 @@
           "54ac0543578db051af6cadf39388f00be7ac26511ae39740ad72cffba1006c8c",
           "f38b853bb9b081217d410c23dab1e802aaecc16dbef972e68214a748de5887ab",
           "e95f7ddf54831b44fcd5188c68821510f24d3945ac800bbc95d9bc138cd6d8e2",
-          "5299dc465276a50801d296887560dc10e072734fa5ade130d417064b9b2d5f52"
+          "5299dc465276a50801d296887560dc10e072734fa5ade130d417064b9b2d5f52",
+          "bf20882126c502d6b37c05b3aa04b175f298a53f51d52141a61146cf518e3b6f"
         ]
       },
       "match_names": [
@@ -74,7 +76,8 @@
           "54ac0543578db051af6cadf39388f00be7ac26511ae39740ad72cffba1006c8c",
           "f38b853bb9b081217d410c23dab1e802aaecc16dbef972e68214a748de5887ab",
           "e95f7ddf54831b44fcd5188c68821510f24d3945ac800bbc95d9bc138cd6d8e2",
-          "5299dc465276a50801d296887560dc10e072734fa5ade130d417064b9b2d5f52"
+          "5299dc465276a50801d296887560dc10e072734fa5ade130d417064b9b2d5f52",
+          "bf20882126c502d6b37c05b3aa04b175f298a53f51d52141a61146cf518e3b6f"
         ]
       },
       "match_names": [
@@ -96,7 +99,8 @@
           "54ac0543578db051af6cadf39388f00be7ac26511ae39740ad72cffba1006c8c",
           "f38b853bb9b081217d410c23dab1e802aaecc16dbef972e68214a748de5887ab",
           "e95f7ddf54831b44fcd5188c68821510f24d3945ac800bbc95d9bc138cd6d8e2",
-          "5299dc465276a50801d296887560dc10e072734fa5ade130d417064b9b2d5f52"
+          "5299dc465276a50801d296887560dc10e072734fa5ade130d417064b9b2d5f52",
+          "bf20882126c502d6b37c05b3aa04b175f298a53f51d52141a61146cf518e3b6f"
         ]
       },
       "match_names": [
@@ -118,7 +122,8 @@
           "54ac0543578db051af6cadf39388f00be7ac26511ae39740ad72cffba1006c8c",
           "f38b853bb9b081217d410c23dab1e802aaecc16dbef972e68214a748de5887ab",
           "e95f7ddf54831b44fcd5188c68821510f24d3945ac800bbc95d9bc138cd6d8e2",
-          "5299dc465276a50801d296887560dc10e072734fa5ade130d417064b9b2d5f52"
+          "5299dc465276a50801d296887560dc10e072734fa5ade130d417064b9b2d5f52",
+          "bf20882126c502d6b37c05b3aa04b175f298a53f51d52141a61146cf518e3b6f"
         ]
       },
       "match_names": [
@@ -149,7 +154,8 @@
           "54ac0543578db051af6cadf39388f00be7ac26511ae39740ad72cffba1006c8c",
           "f38b853bb9b081217d410c23dab1e802aaecc16dbef972e68214a748de5887ab",
           "e95f7ddf54831b44fcd5188c68821510f24d3945ac800bbc95d9bc138cd6d8e2",
-          "5299dc465276a50801d296887560dc10e072734fa5ade130d417064b9b2d5f52"
+          "5299dc465276a50801d296887560dc10e072734fa5ade130d417064b9b2d5f52",
+          "bf20882126c502d6b37c05b3aa04b175f298a53f51d52141a61146cf518e3b6f"
         ]
       },
       "match_names": [
@@ -168,7 +174,8 @@
           512
         ],
         "supported_original_sha256": [
-          "9feaa015a6bda0216b822f3cc0dd8f4cea70999dd99ac3c95e265aa938087043"
+          "9feaa015a6bda0216b822f3cc0dd8f4cea70999dd99ac3c95e265aa938087043",
+          "f353cd018e523f0cbe5800fda9fb763a430f4dcf83314fbe0a2bd17a5c7fb118"
         ]
       },
       "direct_only": true,
@@ -189,7 +196,8 @@
         ],
         "supported_original_sha256": [
           "69536e2de9fa0ec4a8558b59141b204ae60cd25edbd3c077af6ab0b20382d18b",
-          "4018d1f517a426709ecb4cb2255874c2869a35bc5c5fe633002b3cd9c50acaa7"
+          "4018d1f517a426709ecb4cb2255874c2869a35bc5c5fe633002b3cd9c50acaa7",
+          "d3f7f290f88b738c13770c7ce54d86a87b66a6959f97d27b753e648e51b23d59"
         ],
         "target_candidates": [
           "TheBazaar_Data/StreamingAssets/aa/StandaloneWindows64/defaultlocalgroup_assets_icon_flatrough_pyg_tui.bundle",

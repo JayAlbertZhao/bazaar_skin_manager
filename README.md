@@ -40,6 +40,11 @@ files goes through its verified, reversible deployment transaction.
 
 ## Features
 
+- **Quick Studio (一键制作)**: drop in one transparent or solid-matte character,
+  optionally supply a background and icon, and preview a weighted Spine idle.
+  Save a new pack, add it to the deployment plan, or export a portable ZIP.
+  The existing library can also produce an animated copy of a static skin
+  without modifying the original. See [quick start](docs/spine-manager.md).
 - Detects Steam installations across registered and conventional library paths.
 - Imports complete visual-and-audio ZIP packs.
 - Supports individual image and audio slot editing.
@@ -62,10 +67,11 @@ files goes through its verified, reversible deployment transaction.
 - Applies supported image slots before game startup to avoid late replacement.
 - Deploys the runtime and external pack reversibly.
 - Keeps verified backups of native files touched by preloading.
-- Detects Steam updates and fails closed when the authorized fingerprint changes.
-- Checks the public GitHub Releases feed for stable manager updates and only
-  launches a version-matched installer after its published SHA-256 and size
-  have been verified.
+- Detects Steam changes. Use **皮肤部署 → 兼容性体检** for a read-only asset
+  round trip; an unfamiliar build still requires per-target checks.
+- Checks GitHub Releases and prefetches stable updates by default. Installation
+  requires confirmation and a matching release name, SHA-256 and size. The
+  startup check and download can be disabled in Settings.
 - Builds a local, redacted diagnostic report for one-click copying so users can
   paste it into IM feedback; logs are never uploaded by the application.
 - Restores manager-owned changes during undeploy or uninstall.
@@ -73,9 +79,10 @@ files goes through its verified, reversible deployment transaction.
 
 The current adapters have verified deployment support for the default skins
 of Mak, Vanessa, Pygmalien, Dooley, Jules, Stelle, Karnok, and The Dragons
-(Rin & Jin). All eight adapters support Steam build `26592248`; the original
-seven retain builds `24001960` and `24570932`, while The Dragons first appears
-on build `24570932`.
+(Rin & Jin). All eight adapters passed offline checks on Steam build `27551845`.
+Vanessa was also tested in a live unranked run through the start of Day 2.
+The original seven retain builds `24001960` and `24570932`, while The Dragons
+first appears on build `24570932`.
 Additional skins remain visible in the catalog but are disabled until their
 adapters have been verified.
 The update and adapter-verification procedure is recorded in
@@ -203,13 +210,13 @@ Build the runtime and manager:
 
 ```powershell
 .\build.ps1 -Configuration Release
-.\build.ps1 -Version 1.5.8
-.\build-manager.ps1 -Version 1.5.8
-.\build-asset-generator.ps1 -Version 1.5.8
-.\build-spine-manager.ps1 -Version 1.5.8
-.\build-installer.ps1 -Version 1.5.8
-.\package-manager-portable.ps1 -Version 1.5.8
-.\package-asset-generator-portable.ps1 -Version 1.5.8
+.\build.ps1 -Version 1.6.0
+.\build-manager.ps1 -Version 1.6.0
+.\build-asset-generator.ps1 -Version 1.6.0
+.\build-spine-manager.ps1 -Version 1.6.0
+.\build-installer.ps1 -Version 1.6.0
+.\package-manager-portable.ps1 -Version 1.6.0
+.\package-asset-generator-portable.ps1 -Version 1.6.0
 ```
 
 Useful source commands:

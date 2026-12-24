@@ -1,5 +1,5 @@
 param(
-    [string]$Version = "1.5.8"
+    [string]$Version = "1.6.0"
 )
 
 $ErrorActionPreference = "Stop"
@@ -104,13 +104,8 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 New-Item -ItemType Directory -Force -Path $output, $work, $spec | Out-Null
-$managerAssets = Join-Path $root "manager\assets"
-$managerAssetArguments = @()
-if (Test-Path -LiteralPath $managerAssets -PathType Container) {
-    $managerAssetArguments = @("--add-data", "$managerAssets;manager\assets")
-} else {
-    Write-Warning "Game-derived manager previews are absent; building without optional preview assets."
-}
+# Never include a developer's private artwork, badge sources or editor caches.
+# The authoring tools derive their badge template from the installed game.
 $spinePreview = Join-Path $root "manager\spine-preview"
 $spinePreviewArguments = @()
 if (Test-Path -LiteralPath $spinePreview -PathType Container) {
@@ -137,7 +132,6 @@ if (Test-Path -LiteralPath $spinePreview -PathType Container) {
     --add-data "$root\manager\hero-catalog.json;manager" `
     --add-data "$root\manager\audio-route-catalog.json;manager" `
     --add-data "$root\manager\adapters;manager\adapters" `
-    $managerAssetArguments `
     $spinePreviewArguments `
     --add-data "$runtime;dist\runtime" `
     --add-data "$runtimeMetadata;dist\runtime" `

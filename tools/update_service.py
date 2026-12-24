@@ -166,6 +166,12 @@ def download_release_installer(
     )
     destination = Path(destination_root).resolve() / f"v{version}" / filename
     destination.parent.mkdir(parents=True, exist_ok=True)
+    if destination.is_file() and destination.stat().st_size == announced_size:
+        with destination.open("rb") as stream:
+            cached_hash = hashlib.file_digest(stream, "sha256").hexdigest()
+        if cached_hash == expected_hash:
+            return {"path": str(destination), "version": version, "sha256": expected_hash,
+                    "bytes": announced_size, "release_url": release.get("url")}
     staging = destination.with_suffix(destination.suffix + ".part")
     digest = hashlib.sha256()
     received = 0

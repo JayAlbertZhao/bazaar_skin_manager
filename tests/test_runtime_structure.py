@@ -235,8 +235,8 @@ class RuntimeStructureTests(unittest.TestCase):
             ROOT / "src" / "BazaarSkinManager.Runtime" / "AssemblyInfo.cs"
         ).read_text(encoding="utf-8")
 
-        self.assertIn('PluginVersion = "1.5.8"', plugin)
-        self.assertIn('AssemblyVersion("1.5.8.0")', assembly)
+        self.assertIn('PluginVersion = "1.6.0"', plugin)
+        self.assertIn('AssemblyVersion("1.6.0.0")', assembly)
 
     def test_removed_bpp_getter_cannot_break_native_wardrobe(self) -> None:
         runtime_source = ROOT / "src" / "BazaarSkinManager.Runtime"
@@ -319,7 +319,9 @@ class RuntimeStructureTests(unittest.TestCase):
         self.assertIn("CanPlayByPercentage", replacement)
         self.assertIn("IsTutorialVOPlaying", replacement)
         self.assertIn("IsReplayActive()", replacement)
-        self.assertIn("LateCardAudioLoad", replacement)
+        self.assertIn('ReadBooleanField(__instance, "LateCardAudioLoad")', replacement)
+        self.assertIn("field.FieldType != typeof(bool)", replacement)
+        self.assertIn("field.GetValue(field.IsStatic ? null : instance)", replacement)
         self.assertIn("PLAYBACK_STATE.PLAYING", replacement)
         self.assertIn('"Menu.CharacterSelect"', replacement)
         self.assertIn('"Menu.EquipMusic"', replacement)
@@ -342,6 +344,19 @@ class RuntimeStructureTests(unittest.TestCase):
         self.assertIn("Only integer PCM WAV is supported.", decoder)
         self.assertIn("Voice WAV must be mono.", decoder)
         self.assertIn("Voice WAV must be 16-bit PCM.", decoder)
+
+    def test_native_day_begin_is_local_to_mak_skeleton_pivot(self) -> None:
+        fix = PATCHES.split("private static void AlignNativeDayBegin(", 1)[1]
+        fix = fix.split("internal static class SkinEditVisiblePresentationPatch")[0]
+        self.assertIn('placementName != "EndOfDayScreen"', fix)
+        self.assertIn('pack.Manifest.Target.Skin != "Skin_MAK_01/A"', fix)
+        self.assertIn("!animation.RuntimeReady", fix)
+        self.assertIn("!animation.SuppressVisualSlots.Contains(", fix)
+        self.assertIn('placement.Find("EndOfDayScreen Skeleton")', fix)
+        self.assertIn("scale.x = -Math.Abs(scale.x)", fix)
+        self.assertNotIn("placement.localScale =", fix)
+        self.assertNotIn("scale.y =", fix)
+        self.assertNotIn("scale.z =", fix)
 
     def test_exact_skin_edit_placement_is_attached_when_visible(self) -> None:
         self.assertIn("class SkinEditPresentationPrefabPatch", PATCHES)

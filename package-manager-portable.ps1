@@ -1,5 +1,5 @@
 param(
-    [string]$Version = "1.5.8"
+    [string]$Version = "1.6.0"
 )
 
 $ErrorActionPreference = "Stop"
@@ -10,7 +10,7 @@ $managerMetadata = Join-Path $dist "manager\manager-build.json"
 $quickStart = Join-Path $root "docs\portable-quick-start.txt"
 $thirdPartyLicense = Join-Path $root "third_party\BepInEx\LICENSE.txt"
 $thirdPartyNotice = Join-Path $root "third_party\BepInEx\NOTICE.md"
-$staging = Join-Path $dist "manager-portable-staging"
+$staging = Join-Path $dist "manager-portable-staging-$Version"
 $archive = Join-Path $dist "TheBazaarModManager-Portable-$Version.zip"
 
 $resolvedStaging = [IO.Path]::GetFullPath($staging)
